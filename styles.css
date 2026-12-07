@@ -13,7 +13,8 @@ body {
   border-radius: 6px;
 }
 
-h1, h2 {
+h1,
+h2 {
   text-align: center;
 }
 
@@ -23,7 +24,8 @@ table {
   margin: 20px 0;
 }
 
-th, td {
+th,
+td {
   border: 1px solid #ccc;
   padding: 8px;
   text-align: center;
@@ -69,6 +71,3 @@ input {
 #message {
   text-align: center;
 }
-
-
-фупк
