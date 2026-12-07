@@ -4,7 +4,6 @@ const table = document.getElementById("students-table");
 const form = document.getElementById("student-form");
 const message = document.getElementById("message");
 
-// Отримати всіх студентів
 async function getStudents() {
   try {
     const response = await fetch(API_URL);
@@ -19,7 +18,7 @@ async function getStudents() {
   }
 }
 
-// Показати студентів у таблиці
+
 function renderStudents(students) {
   table.innerHTML = "";
 
@@ -42,7 +41,7 @@ function renderStudents(students) {
   });
 }
 
-// Додати студента
+
 async function addStudent(student) {
   try {
     const response = await fetch(API_URL, {
@@ -81,7 +80,7 @@ form.addEventListener("submit", function (event) {
   addStudent(student);
 });
 
-// Оновити студента
+
 async function updateStudent(id) {
   const name = prompt("Введіть нове ім'я:");
   if (name === null || name.trim() === "") return;
@@ -128,7 +127,7 @@ async function updateStudent(id) {
   }
 }
 
-// Видалити студента
+
 async function deleteStudent(id) {
   if (!confirm("Видалити цього студента?")) return;
 
