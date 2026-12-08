@@ -4,7 +4,6 @@ const table = document.getElementById("students-table");
 const form = document.getElementById("student-form");
 const message = document.getElementById("message");
 
-// Отримати всіх студентів
 async function getStudents() {
   try {
     const response = await fetch(API_URL);
@@ -19,7 +18,6 @@ async function getStudents() {
   }
 }
 
-// Показати студентів у таблиці
 function renderStudents(students) {
   table.innerHTML = "";
 
@@ -42,13 +40,12 @@ function renderStudents(students) {
   });
 }
 
-// Додати студента
 async function addStudent(student) {
   try {
     const response = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(student)
+      body: JSON.stringify(student),
     });
 
     if (!response.ok) {
@@ -71,17 +68,19 @@ form.addEventListener("submit", function (event) {
     name: document.getElementById("name").value,
     age: Number(document.getElementById("age").value),
     course: document.getElementById("course").value,
-    skills: document.getElementById("skills").value
-      .split(",")
-      .map(function (skill) { return skill.trim(); }),
+    skills: document
+      .getElementById("skills")
+      .value.split(",")
+      .map(function (skill) {
+        return skill.trim();
+      }),
     email: document.getElementById("email").value,
-    isEnrolled: document.getElementById("isEnrolled").checked
+    isEnrolled: document.getElementById("isEnrolled").checked,
   };
 
   addStudent(student);
 });
 
-// Оновити студента
 async function updateStudent(id) {
   const name = prompt("Введіть нове ім'я:");
   if (name === null || name.trim() === "") return;
@@ -105,16 +104,18 @@ async function updateStudent(id) {
     name: name,
     age: Number(age),
     course: course,
-    skills: skills.split(",").map(function (skill) { return skill.trim(); }),
+    skills: skills.split(",").map(function (skill) {
+      return skill.trim();
+    }),
     email: email,
-    isEnrolled: isEnrolled
+    isEnrolled: isEnrolled,
   };
 
   try {
     const response = await fetch(`${API_URL}/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(student)
+      body: JSON.stringify(student),
     });
 
     if (!response.ok) {
